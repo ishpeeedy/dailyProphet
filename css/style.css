@@ -1,0 +1,314 @@
+@font-face {
+    font-family: 'DailyProphetFont';
+    src: url('../assets/fonts/mugglenews_by_nathanthenerd_d41qn8p.ttf') format('truetype');
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    /* Colors */
+    --bg-dark: #1c1f33;
+    --bg-newspaper: #faf8f3;
+    --bg-masthead: #e8e4d8;
+    --bg-white: #fff;
+    --gray: #eee;
+    --gray-dark: #666;
+    
+    --text-primary: #1c1f33;
+    --text-secondary: #666;
+    
+    --accent-brown: #8b4513;
+    --accent-yellow: #FFBF00;
+    --accent-gold: #d4af37;
+    
+    --border-dark: #1c1f33;
+    
+    /* Fonts */
+    --font-serif: 'EB Garamond', serif;
+    --font-display: 'Playfair Display', serif;
+    --font-prophet: 'DailyProphetFont';
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/567707/paper_fibers.png') repeat;
+    color: var(--text-primary);
+    line-height: 1.3;
+    padding: 2rem 1rem;
+}
+
+.newspaper-container {
+    max-width: 1135px;
+    margin: 0 auto;
+    background: var(--bg-newspaper);
+    padding: 2rem;
+    box-shadow: 0 0 30px rgba(0,0,0,0.15);
+}
+
+/* Masthead */
+.masthead {
+    text-align: center;
+    border: solid var(--border-dark);
+    border-width: 2px 0;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.newspaper-title {
+    font-family: var(--font-prophet);
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+    margin: 0.5rem 0;
+}
+
+.newspaper-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 0;
+}
+
+/* Main Grid Layout */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2rem;
+    }
+    
+    .featured-article {
+        grid-column: 1 / -1;
+    }
+    
+    .article-card:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .featured-article {
+        grid-column: 1 / 4;
+    }
+}
+
+/* Typography */
+h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    text-align: justify;
+    column-break-inside: avoid;
+}
+
+/* Featured Article */
+.featured-article {
+    border-bottom: 2px solid var(--border-dark);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.article-headline {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.article-meta {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.article-image {
+    width: 100%;
+    height: auto;
+    margin: 1rem 0;
+    border: 1px solid var(--border-dark);
+    filter: grayscale(85%);
+    transition: filter 0.3s ease;
+}
+
+.article-image:hover {
+    filter: grayscale(0%);
+}
+
+/* Multi-column text for articles */
+@media (min-width: 768px) {
+    .article-excerpt {
+        column-count: 2;
+        column-gap: 1.5rem;
+        font-size: 1.05rem;
+        text-align: justify;
+    }
+}
+
+.read-more {
+    display: inline-block;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid var(--border-dark);
+    padding-bottom: 2px;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.read-more:hover {
+    color: var(--accent-brown);
+    border-bottom-color: var(--accent-brown);
+}
+
+/* Article Cards Grid */
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.article-card {
+    border-top: 1px solid var(--border-dark);
+    padding: 1rem 0;
+    transition: transform 0.3s ease;
+}
+
+
+.article-card:hover h3 {
+    background: var(--text-primary);
+    color: var(--bg-white);;
+    transition: all 0.3s ease;
+}
+
+.article-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 0.8rem;
+    border: 1px solid var(--border-dark);
+    filter: grayscale(85%);
+    transition: filter 0.3s ease;
+}
+
+.article-card:hover img {
+    filter: grayscale(0%);
+}
+
+.article-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.article-date {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.newspaper-footer {
+    text-align: center;
+    border-top: 2px solid var(--border-dark);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+}
+
+.social-links {
+    margin-top: 1rem;
+    font-family: var(--font-serif);
+}
+
+.social-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    border-bottom: 1px dashed var(--border-dark);
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-brown);
+    border-bottom: 1px solid var(--accent-brown);
+}
+
+/* Double Border Effect (like the example) */
+.with-double-border {
+    border: 2px solid transparent;
+    outline: 3px solid var(--border-dark);
+    box-shadow: inset 0 0 0 1px var(--border-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .newspaper-title {
+        font-size: 2.5rem;
+    }
+    
+    .article-headline {
+        font-size: 1.8rem;
+    }
+    
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    .newspaper-container {
+        padding: 1rem;
+    }
+}
